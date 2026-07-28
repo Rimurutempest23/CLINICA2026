@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">Primera evaluacion T1</span>
+        <h1>Sistema Clinica 2026</h1>
+        <p>Proyecto ASP.NET Core MVC para consulta de citas y mantenimiento de medicos con SQL Server.</p>
+    </div>
+</section>
+
+<section class="module-grid">
+    <article class="module-card">
+        <div class="module-icon">01</div>
+        <div>
+            <h2>Consulta de citas</h2>
+            <p>Filtra las citas por anio, muestra el total de registros y aplica paginacion de 10 filas.</p>
+            <a asp-controller="Guevara" asp-action="ListarCitasAnio" class="btn btn-primary">Ingresar</a>
+        </div>
+    </article>
+
+    <article class="module-card">
+        <div class="module-icon">02</div>
+        <div>
+            <h2>Mantenimiento de medicos</h2>
+            <p>Lista los medicos registrados y permite actualizar los datos solicitados en la evaluacion.</p>
+            <a asp-controller="Guevara" asp-action="ListarMedicos" class="btn btn-primary">Ingresar</a>
+        </div>
+    </article>
+</section>

@@ -1,0 +1,48 @@
+@model IEnumerable<Medicos>
+
+@{
+    ViewData["Title"] = "Listado de medicos";
+}
+
+<section class="page-heading compact">
+    <div>
+        <span class="eyebrow">Pregunta 2</span>
+        <h1>Listado de medicos</h1>
+        <p>Seleccione un registro para actualizar los datos del medico.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Inicio</a>
+</section>
+
+<div class="table-panel">
+    <table class="table app-table align-middle">
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Especialidad</th>
+                <th>Medico</th>
+                <th>Anio colegio</th>
+                <th>Distrito</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Codmed</td>
+                    <td>@item.Nomesp</td>
+                    <td>@item.Nommed</td>
+                    <td>@item.AnioColegio</td>
+                    <td>@item.Coddis</td>
+                    <td>
+                        <span class="status-badge">Activo</span>
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="EditarMedico" asp-route-codmed="@item.Codmed.Trim()" class="btn btn-sm btn-primary">Editar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

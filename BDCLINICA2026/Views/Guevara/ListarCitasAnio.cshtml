@@ -1,0 +1,85 @@
+@model CitasAnioPaginadoViewModel
+
+@{
+    ViewData["Title"] = "Citas por anio";
+}
+
+<section class="page-heading compact">
+    <div>
+        <span class="eyebrow">Pregunta 1</span>
+        <h1>Consulta de citas por anio</h1>
+        <p>Ingrese el anio de atencion para consultar las citas registradas.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Inicio</a>
+</section>
+
+<form asp-action="ListarCitasAnio" method="get" class="filter-bar">
+    <div>
+        <label for="year" class="form-label">Anio</label>
+        <input id="year" name="year" type="number" class="form-control" value="@Model.Anio" />
+    </div>
+    <div class="action-group">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a asp-action="ListarCitasAnio" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+<div class="result-summary">
+    <span>Cantidad de registros</span>
+    <strong>@Model.TotalRegistros</strong>
+</div>
+
+@if (Model.TotalRegistros > 0)
+{
+    <div class="table-panel">
+        <table class="table app-table align-middle">
+            <thead>
+                <tr>
+                    <th>Nro cita</th>
+                    <th>Fecha</th>
+                    <th>Pago</th>
+                    <th>Paciente</th>
+                    <th>Medico</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Citas)
+                {
+                    <tr>
+                        <td>@item.NroCita</td>
+                        <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Pago.ToString("C")</td>
+                        <td>@item.Nompac</td>
+                        <td>@item.Nommed</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.TotalPaginas > 1)
+    {
+        <nav aria-label="Paginacion de citas">
+            <ul class="pagination app-pagination">
+                <li class="page-item @(Model.TienePaginaAnterior ? "" : "disabled")">
+                    <a class="page-link" asp-action="ListarCitasAnio" asp-route-year="@Model.Anio" asp-route-pagina="@(Model.PaginaActual - 1)">Anterior</a>
+                </li>
+
+                @for (var i = 1; i <= Model.TotalPaginas; i++)
+                {
+                    <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                        <a class="page-link" asp-action="ListarCitasAnio" asp-route-year="@Model.Anio" asp-route-pagina="@i">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.TienePaginaSiguiente ? "" : "disabled")">
+                    <a class="page-link" asp-action="ListarCitasAnio" asp-route-year="@Model.Anio" asp-route-pagina="@(Model.PaginaActual + 1)">Siguiente</a>
+                </li>
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="empty-state">No se encontraron citas para el anio ingresado.</div>
+}

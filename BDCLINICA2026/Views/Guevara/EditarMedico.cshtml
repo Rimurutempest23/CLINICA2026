@@ -1,0 +1,74 @@
+@model Medicos
+
+@{
+    ViewData["Title"] = "Editar medico";
+}
+
+<section class="page-heading compact">
+    <div>
+        <span class="eyebrow">Mantenimiento</span>
+        <h1>Editar medico</h1>
+        <p>Actualice la informacion requerida y guarde los cambios.</p>
+    </div>
+    <a asp-action="ListarMedicos" class="btn btn-outline-secondary">Volver</a>
+</section>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div id="mensajeProceso" class="alert alert-success">@ViewBag.Mensaje</div>
+}
+
+<form asp-action="EditarMedico" asp-route-codmed="@Model.Codmed.Trim()" method="post" class="form-panel">
+    <input asp-for="Codmed" type="hidden" />
+    <input asp-for="Nomesp" type="hidden" />
+    <input asp-for="Estado" type="hidden" />
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="Codmed" class="form-label">Codigo</label>
+            <input asp-for="Codmed" class="form-control" readonly />
+        </div>
+
+        <div class="col-md-8">
+            <label asp-for="Nommed" class="form-label">Medico</label>
+            <input asp-for="Nommed" class="form-control" />
+            <span asp-validation-for="Nommed" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Codesp" class="form-label">Especialidad</label>
+            <select asp-for="Codesp" asp-items="ViewBag.Especialidades" class="form-select"></select>
+            <span asp-validation-for="Codesp" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="AnioColegio" class="form-label">Anio colegio</label>
+            <input asp-for="AnioColegio" type="number" class="form-control" />
+            <span asp-validation-for="AnioColegio" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Coddis" class="form-label">Distrito</label>
+            <input asp-for="Coddis" class="form-control" />
+            <span asp-validation-for="Coddis" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 form-actions">
+            <button type="submit" class="btn btn-primary">Actualizar</button>
+            <a asp-action="EditarMedico" asp-route-codmed="@Model.Codmed.Trim()" class="btn btn-outline-secondary">Limpiar</a>
+            <a asp-action="ListarMedicos" class="btn btn-outline-dark">Volver</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        setTimeout(function () {
+            const mensaje = document.getElementById('mensajeProceso');
+            if (mensaje) {
+                mensaje.style.display = 'none';
+            }
+        }, 5000);
+    </script>
+}
